@@ -1,16 +1,16 @@
 <?php
 /**
- * Plugin Name:       Drift: Tags
- * Plugin URI:        https://driftcreativesystems.co.uk/apps/tags/
+ * Plugin Name:       Drift Creative Systems: Tags – Header & Footer Code
+ * Plugin URI:        https://github.com/drift-creative-systems/drift-tags
  * Description:       Add tracking and verification code (Google Analytics, Google Tag Manager, Meta Pixel, site verification tags and so on) to the head, the start of the body and the footer of every page, without editing theme files.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Drift Creative Systems
- * Author URI:        https://driftcreativesystems.co.uk/
+ * Author URI:        https://profiles.wordpress.org/driftcreativesystems/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       drift-tags
+ * Text Domain:       drift-creative-systems-tags
  *
  * Copyright © 2026 Drift Creative Systems Ltd
  *
@@ -30,13 +30,13 @@ if ( defined( 'DRIFT_TAGS_VERSION' ) ) {
 	add_action(
 		'admin_notices',
 		function () {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'Drift: Tags is installed more than once. Please delete the duplicate plugin folder.', 'drift-tags' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Drift: Tags is installed more than once. Please delete the duplicate plugin folder.', 'drift-creative-systems-tags' ) . '</p></div>';
 		}
 	);
 	return;
 }
 
-define( 'DRIFT_TAGS_VERSION', '1.0.2' );
+define( 'DRIFT_TAGS_VERSION', '1.0.3' );
 define( 'DRIFT_TAGS_FILE', __FILE__ );
 define( 'DRIFT_TAGS_URL', plugin_dir_url( __FILE__ ) );
 define( 'DRIFT_TAGS_OPTION', 'drift_tags_code' );
@@ -74,22 +74,22 @@ define( 'DRIFT_TAGS_PAGE_SLUG', 'drift-tags' );
 function drift_tags_locations() {
 	$locations = array(
 		'head'   => array(
-			'label'       => __( 'Head', 'drift-tags' ),
-			'description' => __( 'Printed as early as possible inside <head> on every front-end page. Use for the Google Analytics or Google Tag Manager <script> snippet and site verification <meta> tags.', 'drift-tags' ),
+			'label'       => __( 'Head', 'drift-creative-systems-tags' ),
+			'description' => __( 'Printed as early as possible inside <head> on every front-end page. Use for the Google Analytics or Google Tag Manager <script> snippet and site verification <meta> tags.', 'drift-creative-systems-tags' ),
 			'hook'        => 'wp_head',
 			'priority'    => 1,
 			'rows'        => 10,
 		),
 		'body'   => array(
-			'label'       => __( 'Body', 'drift-tags' ),
-			'description' => __( 'Printed straight after the opening <body> tag. Use for the Google Tag Manager <noscript> snippet. Your theme must call wp_body_open(), as all default themes do.', 'drift-tags' ),
+			'label'       => __( 'Body', 'drift-creative-systems-tags' ),
+			'description' => __( 'Printed straight after the opening <body> tag. Use for the Google Tag Manager <noscript> snippet. Your theme must call wp_body_open(), as all default themes do.', 'drift-creative-systems-tags' ),
 			'hook'        => 'wp_body_open',
 			'priority'    => 1,
 			'rows'        => 6,
 		),
 		'footer' => array(
-			'label'       => __( 'Footer', 'drift-tags' ),
-			'description' => __( 'Printed just before the closing </body> tag, after the scripts WordPress loads. Use for chat widgets and scripts that should not hold up the page.', 'drift-tags' ),
+			'label'       => __( 'Footer', 'drift-creative-systems-tags' ),
+			'description' => __( 'Printed just before the closing </body> tag, after the scripts WordPress loads. Use for chat widgets and scripts that should not hold up the page.', 'drift-creative-systems-tags' ),
 			'hook'        => 'wp_footer',
 			'priority'    => 100,
 			'rows'        => 6,
@@ -198,7 +198,7 @@ function drift_tags_sanitize_code( $input ) {
 	$saved = drift_tags_get_code();
 
 	if ( ! drift_tags_user_can_edit() ) {
-		add_settings_error( DRIFT_TAGS_OPTION, 'drift_tags_no_permission', __( 'You need permission to add unfiltered HTML to change this code. Nothing was saved.', 'drift-tags' ) );
+		add_settings_error( DRIFT_TAGS_OPTION, 'drift_tags_no_permission', __( 'You need permission to add unfiltered HTML to change this code. Nothing was saved.', 'drift-creative-systems-tags' ) );
 		return $saved;
 	}
 
@@ -226,8 +226,8 @@ add_action( 'admin_menu', 'drift_tags_add_menu' );
  */
 function drift_tags_add_menu() {
 	add_options_page(
-		__( 'Drift: Tags', 'drift-tags' ),
-		__( 'Drift: Tags', 'drift-tags' ),
+		__( 'Drift: Tags', 'drift-creative-systems-tags' ),
+		__( 'Drift: Tags', 'drift-creative-systems-tags' ),
 		drift_tags_capability(),
 		DRIFT_TAGS_PAGE_SLUG,
 		'drift_tags_render_settings_page'
@@ -242,7 +242,7 @@ add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'drift_tags_ad
  * @return array
  */
 function drift_tags_add_settings_link( $links ) {
-	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=' . DRIFT_TAGS_PAGE_SLUG ) ) . '">' . esc_html__( 'Settings', 'drift-tags' ) . '</a>';
+	$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=' . DRIFT_TAGS_PAGE_SLUG ) ) . '">' . esc_html__( 'Settings', 'drift-creative-systems-tags' ) . '</a>';
 	array_unshift( $links, $settings_link );
 	return $links;
 }
@@ -358,7 +358,7 @@ function drift_tags_render_settings_page() {
 
 		<?php if ( ! drift_tags_user_can_edit() ) : ?>
 			<div class="notice notice-warning inline">
-				<p><?php esc_html_e( 'You can view this code but not change it. Saving needs the unfiltered_html capability, which on multisite only network admins have.', 'drift-tags' ); ?></p>
+				<p><?php esc_html_e( 'You can view this code but not change it. Saving needs the unfiltered_html capability, which on multisite only network admins have.', 'drift-creative-systems-tags' ); ?></p>
 			</div>
 		<?php endif; ?>
 
@@ -366,7 +366,7 @@ function drift_tags_render_settings_page() {
 			<?php settings_fields( DRIFT_TAGS_OPTION_GROUP ); ?>
 
 			<div class="drift-tags__card">
-				<p class="drift-tags__intro"><?php esc_html_e( 'Only add code from sources you trust. It runs, unescaped, on every front-end page. If it loads a third-party service, make sure your privacy policy and cookie consent cover it.', 'drift-tags' ); ?></p>
+				<p class="drift-tags__intro"><?php esc_html_e( 'Only add code from sources you trust. It runs, unescaped, on every front-end page. If it loads a third-party service, make sure your privacy policy and cookie consent cover it.', 'drift-creative-systems-tags' ); ?></p>
 				<?php do_settings_sections( DRIFT_TAGS_PAGE_SLUG ); ?>
 			</div>
 
