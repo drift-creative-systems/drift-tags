@@ -2,9 +2,10 @@
 
 # Drift: Tags
 
-Free WordPress plugin by **Drift Creative Systems**. Add tracking and verification code (Google Analytics, Google Tag Manager, Meta Pixel, site verification tags) to the head, the start of the body and the footer of every page, without editing theme files.
+Free WordPress plugin by **Drift Creative Systems**. Add Google Analytics 4, Google Tag Manager, Meta Pixel and Microsoft Clarity by ID, plus site verification tokens for Google, Bing, Pinterest and Facebook. No theme edits, and no code to paste.
 
-- WordPress.org name: **Drift Creative Systems: Tags – Header & Footer Code**, slug and text domain `drift-creative-systems-tags` (submission pending). Everywhere else (admin menu, site, repo) it's **Drift: Tags**. The main file stays `drift-tags.php` and the code prefixes stay `drift_tags_` / `drift-tags-`.
+- WordPress.org name: **Drift Creative Systems: Tags – Tracking IDs & Verification**, slug and text domain `drift-creative-systems-tags`. Everywhere else (admin menu, site, repo) it's **Drift: Tags**. The main file stays `drift-tags.php` and the code prefixes stay `drift_tags_` / `drift-tags-`.
+- 1.0.3 was rejected by WordPress.org (2026-11-30) because it let users insert arbitrary code. 2.0.0 accepts validated IDs only. **Never add a free-text code field back.**
 - Licence: GPL-2.0-or-later
 - Requires WordPress 6.0+, PHP 7.4+
 
@@ -12,27 +13,30 @@ The user-facing documentation is [readme.txt](readme.txt), which WordPress.org d
 
 ## Features
 
-| Location | Hook | Priority | Use for |
+| Service | Saved value | Head (`wp_head`, priority 1) | Body (`wp_body_open`, priority 1) |
 |---|---|---|---|
-| Head | `wp_head` | 1 | GA4 / GTM `<script>`, verification `<meta>` tags |
-| Body | `wp_body_open` | 1 | GTM `<noscript>` |
-| Footer | `wp_footer` | 100 | Chat widgets, non-critical scripts |
+| Consent Mode v2 | checkbox | `gtag('consent','default',…denied)`, first, only when GA4 or GTM is set | |
+| Google / Bing / Pinterest / Facebook verification | token `[A-Za-z0-9_-]{8,100}` | `<meta>` | |
+| Google Analytics 4 | `G-[A-Z0-9]{4,20}` | gtag.js | |
+| Google Tag Manager | `GTM-[A-Z0-9]{4,20}` | gtm.js loader | `<noscript>` iframe |
+| Meta Pixel | `\d{10,20}` | fbevents.js + PageView | `<noscript>` img |
+| Microsoft Clarity | `[a-z0-9]{6,20}` | Clarity loader | |
 
-- Settings → Drift: Tags, with core's CodeMirror editor (`wp_enqueue_code_editor()`).
-- Saving needs `manage_options` (filterable) **and** `unfiltered_html`.
-- No front-end output except the saved code, and no external requests.
-- One autoloaded option, `drift_tags_code` (array keyed by location ID). It's removed in `uninstall.php`, on every site in a multisite network.
+- Every value is checked against the service's pattern on save (`drift_tags_parse_value()`) and again on output. Pasted snippets and meta tags go through the service's `extract` regex first, so only the ID is stored.
+- Tags are built from fixed templates with `wp_get_script_tag()` / `wp_get_inline_script_tag()`. IDs pass through `esc_attr()`, `esc_url()` or `wp_json_encode()`.
+- Settings → Drift: Tags. Saving needs `manage_options` (filterable).
+- One autoloaded option, `drift_tags_ids` (service ID => value, plus `consent_mode`). `uninstall.php` removes it, and the legacy 1.x `drift_tags_code` option, on every site in a multisite network.
 
 ## Hooks
 
 | Hook | Type | Purpose |
 |---|---|---|
-| `drift_tags_capability` | filter | Capability to view the settings screen. Default `manage_options` |
-| `drift_tags_locations` | filter | Add/change/remove locations (`label`, `description`, `hook`, `priority`, `rows`) |
-| `drift_tags_output` | filter | Change or skip (return `''`) code at a location: `( $code, $location_id )` |
+| `drift_tags_capability` | filter | Capability to view and save the settings screen. Default `manage_options` |
+| `drift_tags_services` | filter | Add/change/remove services (`section`, `label`, `description`, `placeholder`, `pattern`, `extract`, `case`, `render`, `meta_name`) |
+| `drift_tags_output` | filter | Change or skip (return `''`) a service's tag: `( $html, $service_id, $location )`. `$service_id` is `consent_mode` for the consent block |
 | `drift_tags_settings_after_fields` | action | Extra fields inside the settings form |
 
-These are the extension points for a paid add-on, sold outside WordPress.org. Nothing in this plugin is gated.
+These are the extension points for a paid add-on, sold outside WordPress.org. Nothing in this plugin is gated. An add-on can register services; it must not reintroduce arbitrary code entry in this plugin's UI.
 
 ## Development
 
