@@ -1,10 +1,10 @@
-=== Drift: Tags ===
+=== Drift Creative Systems: Tags – Header & Footer Code ===
 Contributors: driftcreativesystems
 Tags: header code, footer code, google tag manager, google analytics, tracking code
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,7 +52,7 @@ Drift Creative Systems Ltd. Registered in England and Wales, company number 1754
 
 == Installation ==
 
-1. In your WordPress admin, go to Plugins → Add New, search for "Drift: Tags", then install and activate it.
+1. In your WordPress admin, go to Plugins → Add New, search for "Drift Creative Systems Tags", then install and activate it.
 2. Go to Settings → Drift: Tags.
 3. Paste your code into the right field and click Save Changes.
 
@@ -89,6 +89,10 @@ Yes. After changing the code, clear your page cache so visitors get the new vers
 
 == Changelog ==
 
+= 1.0.3 =
+* Plugin name on WordPress.org is now Drift Creative Systems: Tags – Header & Footer Code. The settings screen is still Settings → Drift: Tags.
+* Plugin URI and Author URI updated.
+
 = 1.0.2 =
 * Plugin URI now points to the Drift: Tags product page.
 
@@ -99,6 +103,9 @@ Yes. After changing the code, clear your page cache so visitors get the new vers
 * First public release: Head, Body and Footer code with the WordPress code editor.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+New plugin name for WordPress.org. No changes to how the plugin works or your saved code.
 
 = 1.0.2 =
 Updates the plugin's web address. No changes to how the plugin works.
