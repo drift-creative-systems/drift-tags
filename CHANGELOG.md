@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-11-30
+
+### Changed
+- WordPress.org name changed to **Drift Creative Systems: Tags – Header & Footer Code**, slug and text domain `drift-creative-systems-tags`, because the directory review flags "Drift" on its own as a possible trademark clash (as it did for Drift: Wipe). The admin menu, code prefixes, the `drift_tags_code` option, the settings page slug and the main file (`drift-tags.php`) are unchanged.
+- `Plugin URI` now points to the GitHub repository and `Author URI` to the WordPress.org profile. The WordPress.org URL checker can't reach driftcreativesystems.co.uk because the host's bot protection blocks it.
+- Release workflows build and deploy under the new slug.
+
 ## [1.0.2] - 2026-11-19
 
 ### Changed
