@@ -20,6 +20,7 @@ WordPress.org rejected 1.0.3 because users could insert arbitrary code, and the 
 - `drift_tags_output` now receives `( $html, $service_id, $location )`.
 - Saving needs only the settings capability (`manage_options` by default). `unfiltered_html` is no longer needed, because no HTML is accepted.
 - The settings screen is split into Analytics, Verification and Consent cards.
+- Tested up to WordPress 7.2.
 
 ### Removed
 - Free-text Head, Body and Footer code fields, the core code editor and `assets/admin.js`.
