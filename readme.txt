@@ -1,45 +1,74 @@
-=== Drift Creative Systems: Tags – Header & Footer Code ===
+=== Drift Creative Systems: Tags – Tracking IDs & Verification ===
 Contributors: driftcreativesystems
-Tags: header code, footer code, google tag manager, google analytics, tracking code
+Tags: google analytics, google tag manager, meta pixel, site verification, consent mode
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add Google Analytics, Google Tag Manager, Meta Pixel and verification code to your site's head, body or footer without editing theme files.
+Add Google Analytics 4, Google Tag Manager, Meta Pixel, Microsoft Clarity and site verification by ID. No theme edits, no code to paste.
 
 == Description ==
 
-Drift: Tags gives you one settings screen where you paste tracking and verification code. You don't need to edit theme files or a child theme, and the code stays in place when you change theme.
+Drift: Tags adds the most common tracking and verification tags to your site from one settings screen. Enter the ID a service gives you and the plugin adds that service's official tag to every front-end page. You don't need to edit theme files, and the tags stay in place when you change theme.
 
-There are three places to put code:
+**Analytics and tracking**
 
-* **Head**: printed as early as possible inside `<head>`. Use it for the Google Analytics (gtag.js) or Google Tag Manager script, and site verification meta tags for Google Search Console, Bing, Pinterest and so on.
-* **Body**: printed straight after the opening `<body>` tag. Use it for the Google Tag Manager `<noscript>` snippet.
-* **Footer**: printed just before `</body>`, after the scripts WordPress loads. Use it for chat widgets and scripts that shouldn't slow down the page.
+* **Google Analytics 4**: your measurement ID (G-XXXXXXXXXX).
+* **Google Tag Manager**: your container ID (GTM-XXXXXXX). The script goes in the head and the fallback goes straight after the opening body tag.
+* **Meta Pixel**: your pixel ID. Tracks a PageView on every page.
+* **Microsoft Clarity**: your project ID.
+
+**Site verification**
+
+* Google Search Console
+* Bing Webmaster Tools
+* Pinterest
+* Facebook domain verification
+
+Paste the verification meta tag a service gives you, or just its content value. Paste a whole tracking snippet and the plugin picks the ID out of it. Only the ID is saved.
+
+**Consent**
+
+Turn on Google Consent Mode v2 and the plugin sets analytics and ad storage to "denied" before the Google tags load. Your cookie consent tool then grants consent when a visitor accepts.
 
 Features:
 
-* Syntax-highlighted editor, using the code editor built into WordPress.
+* Every ID is checked when you save. A typo is rejected and your working ID is kept.
+* The plugin doesn't accept HTML or JavaScript. It builds each tag itself from the ID you enter.
 * Settings → Drift: Tags, available only to administrators.
-* Saving code needs the `unfiltered_html` capability. On multisite only network admins have it, so site admins can't add scripts to a network.
-* Nothing is loaded on the front end apart from your code: no extra scripts, styles, credits or comments.
+* Nothing is added to the front end except the tags for the services you set up: no extra styles, credits or comments.
 * Light: one option, loaded once per page.
 * Everything is removed when you delete the plugin.
 
 = Privacy =
 
-Drift: Tags doesn't connect to any external service, track you or collect data. It prints only the code you add.
+The plugin itself doesn't connect to any external service, track you or collect data.
 
-The code you add usually loads a third-party service, such as Google Analytics or a Meta Pixel. Those services can set cookies and collect visitor data. You're responsible for covering them in your privacy policy and, where the law requires it, for getting consent before they load, for example with a cookie consent plugin.
+The services you turn on are a different matter. Visitors' browsers load them, and they can set cookies and collect visitor data. You're responsible for covering them in your privacy policy and, where the law requires it, for getting consent before they load, for example with a cookie consent plugin. See External services below.
+
+= External services =
+
+Drift: Tags only adds a service to your site when you enter an ID for it. When you do, each visitor's browser loads that service's script from the provider and sends it data about the visit. The plugin and your server don't send anything.
+
+**Google Analytics 4 and Google Tag Manager** (Google LLC). Loads `gtag.js` or `gtm.js` from www.googletagmanager.com on every front-end page. The browser sends the page URL, referrer, browser and device details, IP address and Google cookie identifiers, plus anything your Tag Manager container is set up to collect.
+[Google Terms of Service](https://policies.google.com/terms), [Google Privacy Policy](https://policies.google.com/privacy), [Google Analytics Terms](https://marketingplatform.google.com/about/analytics/terms/us/), [Tag Manager Use Policy](https://marketingplatform.google.com/about/analytics/tag-manager/use-policy/).
+
+**Meta Pixel** (Meta Platforms, Inc.). Loads `fbevents.js` from connect.facebook.net on every front-end page and sends a PageView event to www.facebook.com. The data includes the page URL, referrer, browser details, IP address and Meta cookie identifiers.
+[Meta Business Tools Terms](https://www.facebook.com/legal/terms/businesstools), [Meta Privacy Policy](https://www.facebook.com/privacy/policy/).
+
+**Microsoft Clarity** (Microsoft Corporation). Loads the Clarity script from www.clarity.ms on every front-end page. It records how visitors use the page (clicks, scrolling, mouse movement), plus the page URL, browser and device details, IP address and Clarity cookie identifiers.
+[Clarity Terms of Use](https://clarity.microsoft.com/terms), [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement).
+
+**Site verification** (Google, Microsoft Bing, Pinterest, Meta). The plugin adds a meta tag to your pages. The service reads it when it visits your site to confirm you own it. Visitors' browsers don't contact these services.
 
 = For developers =
 
-* `drift_tags_capability` (filter): the capability needed to see the settings screen. Default `manage_options`. Saving always needs `unfiltered_html` as well.
-* `drift_tags_locations` (filter): add, change or remove places code can be added. Each location has a `label`, `description`, `hook`, `priority` and `rows`.
-* `drift_tags_output` (filter): change the code printed at a location, or return an empty string to skip it, e.g. on certain pages.
+* `drift_tags_capability` (filter): the capability needed to see and save the settings. Default `manage_options`.
+* `drift_tags_services` (filter): add, change or remove supported services. Each service has a `label`, a validation `pattern` and a `render` callback that builds its tag from the saved ID.
+* `drift_tags_output` (filter): `( $html, $service_id, $location )`. Change a service's tag, or return an empty string to skip it, e.g. until a visitor has given consent.
 * `drift_tags_settings_after_fields` (action): add fields to the settings form.
 
 Source code, issues and pull requests: [github.com/drift-creative-systems/drift-tags](https://github.com/drift-creative-systems/drift-tags).
@@ -54,40 +83,41 @@ Drift Creative Systems Ltd. Registered in England and Wales, company number 1754
 
 1. In your WordPress admin, go to Plugins → Add New, search for "Drift Creative Systems Tags", then install and activate it.
 2. Go to Settings → Drift: Tags.
-3. Paste your code into the right field and click Save Changes.
-
-= Google Tag Manager =
-
-1. Paste the `<script>` part of the install snippet into **Head**.
-2. Paste the `<noscript>` part into **Body**.
-
-= Google Analytics (gtag.js, without Tag Manager) =
-
-Paste the whole gtag.js snippet into **Head**. You don't need anything in Body or Footer.
+3. Enter the IDs for the services you use and click Save Changes.
 
 == Frequently Asked Questions ==
 
-= My Body code doesn't appear =
+= Can I paste my own code or another service's script? =
 
-Your theme needs to call `wp_body_open()` straight after the opening `<body>` tag. All default themes and block themes do this, but some older themes don't. Ask the theme author to add it, or put the code in Head or Footer instead.
+No. Drift: Tags supports only the services listed, by ID. That way nothing it adds to your site can break it or put it at risk.
 
-= Why can't I save? =
+= Should I use Google Analytics 4 and Google Tag Manager together? =
 
-Saving needs the `unfiltered_html` capability. On multisite only network admins have it. It's also removed for everyone if `DISALLOW_UNFILTERED_HTML` is set in `wp-config.php`. Without it you can see the code but not change it.
+Usually not. If GA4 is already set up as a tag inside your Tag Manager container, enter only the container ID. Entering both counts page views twice. The settings screen warns you if both are filled in.
 
-= Does the plugin check or clean my code? =
+= The Tag Manager or Meta Pixel fallback doesn't appear =
 
-No. Code is saved as you enter it (minus surrounding whitespace) and printed unchanged, because tracking snippets need their `<script>` tags. Only add code from sources you trust.
+The `<noscript>` fallbacks are printed after the opening `<body>` tag. That needs your theme to call `wp_body_open()`. All default themes and block themes do. The main scripts in the head work either way.
 
-= Is the code added in wp-admin or the login page? =
+= Does Consent Mode block Meta Pixel and Clarity? =
 
-No. Code is added only to front-end pages that use your theme's `wp_head`, `wp_body_open` and `wp_footer` hooks.
+No. Google Consent Mode applies to Google tags only. To hold back Meta Pixel or Clarity until consent, use a consent tool that blocks scripts automatically, or the `drift_tags_output` filter.
+
+= Is anything added to wp-admin or the login page? =
+
+No. Tags are added only to front-end pages that use your theme's `wp_head` and `wp_body_open` hooks.
 
 = Does it work with caching plugins? =
 
-Yes. After changing the code, clear your page cache so visitors get the new version.
+Yes. After changing an ID, clear your page cache so visitors get the new version.
 
 == Changelog ==
+
+= 2.0.0 =
+* Rebuilt around IDs. Enter a Google Analytics 4, Google Tag Manager, Meta Pixel or Microsoft Clarity ID, or a Google, Bing, Pinterest or Facebook verification token, and the plugin builds the official tag.
+* New: Google Consent Mode v2 defaults.
+* Removed: the free-text Head, Body and Footer code fields. Code saved in 1.x is no longer printed. Re-enter your IDs after updating.
+* Plugin name is now Drift Creative Systems: Tags – Tracking IDs & Verification.
 
 = 1.0.3 =
 * Plugin name on WordPress.org is now Drift Creative Systems: Tags – Header & Footer Code. The settings screen is still Settings → Drift: Tags.
@@ -103,6 +133,9 @@ Yes. After changing the code, clear your page cache so visitors get the new vers
 * First public release: Head, Body and Footer code with the WordPress code editor.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+The Head, Body and Footer code fields are gone. Code you saved in 1.x stops printing. Enter your IDs in Settings → Drift: Tags after updating.
 
 = 1.0.3 =
 New plugin name for WordPress.org. No changes to how the plugin works or your saved code.
