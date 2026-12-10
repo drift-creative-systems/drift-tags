@@ -2,7 +2,29 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-10
+
+WordPress.org rejected 1.0.3 because users could insert arbitrary code, and the directory doesn't accept new plugins that do that. 2.0.0 replaces the code fields with validated IDs.
+
+### Added
+- ID fields for Google Analytics 4, Google Tag Manager, Meta Pixel and Microsoft Clarity. The plugin builds each official tag from fixed templates, using `wp_get_script_tag()` / `wp_get_inline_script_tag()`.
+- Verification token fields for Google Search Console, Bing, Pinterest and Facebook. Users can paste the full meta tag; only the `content` value is saved.
+- Pasted tracking snippets are reduced to the ID they contain. Each value is checked against a strict pattern on save, and again on output. An invalid value shows a settings error and the previous value is kept.
+- Google Consent Mode v2 default (denied) option, printed before the Google tags.
+- `drift_tags_services` filter for registering services. A notice appears when both GA4 and GTM are set.
+- readme.txt "External services" section covering Google, Meta and Microsoft.
+
+### Changed
+- WordPress.org name is now **Drift Creative Systems: Tags – Tracking IDs & Verification**. Slug, text domain, prefixes and settings page slug are unchanged.
+- Settings are stored in a new option, `drift_tags_ids`.
+- `drift_tags_output` now receives `( $html, $service_id, $location )`.
+- Saving needs only the settings capability (`manage_options` by default). `unfiltered_html` is no longer needed, because no HTML is accepted.
+- The settings screen is split into Analytics, Verification and Consent cards.
+
+### Removed
+- Free-text Head, Body and Footer code fields, the core code editor and `assets/admin.js`.
+- `drift_tags_locations` filter.
+- The old `drift_tags_code` option is no longer read. It's left in place and deleted on uninstall.
 
 ### Fixed
 - The copyright year in the admin footer is a range once the year changes: 2026 now, 2026–2027 from next year.

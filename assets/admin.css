@@ -30,24 +30,22 @@
 }
 
 .drift-tags__intro {
-	margin: 16px 0 0;
+	margin: 8px 0 0;
 	padding-left: 12px;
 	border-left: 3px solid var(--drift-tags-accent);
 }
 
+.drift-tags__card-title {
+	margin: 16px 0 0;
+	font-size: 1.15em;
+}
+
 .drift-tags .form-table th {
-	width: 120px;
+	width: 200px;
 }
 
-.drift-tags .CodeMirror {
-	height: auto;
-	min-height: 120px;
-	border: 1px solid var(--drift-tags-border);
-	border-radius: 4px;
-}
-
-.drift-tags .CodeMirror-focused,
-.drift-tags textarea.code:focus {
+.drift-tags input.code:focus,
+.drift-tags input[type="checkbox"]:focus {
 	border-color: var(--drift-tags-accent-strong);
 	box-shadow: 0 0 0 1px var(--drift-tags-accent-strong);
 }
