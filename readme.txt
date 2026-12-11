@@ -4,7 +4,7 @@ Tags: google analytics, google tag manager, meta pixel, site verification, conse
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,10 @@ Paste the verification meta tag a service gives you, or just its content value. 
 
 Turn on Google Consent Mode v2 and the plugin sets analytics and ad storage to "denied" before the Google tags load. Your cookie consent tool then grants consent when a visitor accepts.
 
+**IndexNow**
+
+Turn on IndexNow and the plugin tells Bing, Yandex and other participating search engines when you publish, update or remove a page. It creates and serves the key file for you. Google doesn't use IndexNow. It's off by default.
+
 Features:
 
 * Every ID is checked when you save. A typo is rejected and your working ID is kept.
@@ -45,13 +49,13 @@ Features:
 
 = Privacy =
 
-The plugin itself doesn't connect to any external service, track you or collect data.
+The plugin doesn't track you or collect data. It only connects to an external service if you turn on IndexNow, which is off by default.
 
 The services you turn on are a different matter. Visitors' browsers load them, and they can set cookies and collect visitor data. You're responsible for covering them in your privacy policy and, where the law requires it, for getting consent before they load, for example with a cookie consent plugin. See External services below.
 
 = External services =
 
-Drift: Tags only adds a service to your site when you enter an ID for it. When you do, each visitor's browser loads that service's script from the provider and sends it data about the visit. The plugin and your server don't send anything.
+Drift: Tags only adds a service to your site when you enter an ID for it. When you do, each visitor's browser loads that service's script from the provider and sends it data about the visit. For IndexNow, which is optional, your server sends the data instead.
 
 **Google Analytics 4 and Google Tag Manager** (Google LLC). Loads `gtag.js` or `gtm.js` from www.googletagmanager.com on every front-end page. The browser sends the page URL, referrer, browser and device details, IP address and Google cookie identifiers, plus anything your Tag Manager container is set up to collect.
 [Google Terms of Service](https://policies.google.com/terms), [Google Privacy Policy](https://policies.google.com/privacy), [Google Analytics Terms](https://marketingplatform.google.com/about/analytics/terms/us/), [Tag Manager Use Policy](https://marketingplatform.google.com/about/analytics/tag-manager/use-policy/).
@@ -64,11 +68,15 @@ Drift: Tags only adds a service to your site when you enter an ID for it. When y
 
 **Site verification** (Google, Microsoft Bing, Pinterest, Meta). The plugin adds a meta tag to your pages. The service reads it when it visits your site to confirm you own it. Visitors' browsers don't contact these services.
 
+**IndexNow** (api.indexnow.org). Only if you turn it on: about a minute after you publish, update or remove public content, your server sends the addresses that changed, your site's host name and its IndexNow key to api.indexnow.org, which shares them with participating search engines. As with any WordPress request, your site's address, WordPress version and server IP address are sent too. No visitor data is sent. Nothing is sent from sites that discourage search engines or are marked as local, development or staging.
+[IndexNow Terms](https://www.indexnow.org/terms), [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement).
+
 = For developers =
 
 * `drift_tags_capability` (filter): the capability needed to see and save the settings. Default `manage_options`.
 * `drift_tags_services` (filter): add, change or remove supported services. Each service has a `label`, a validation `pattern` and a `render` callback that builds its tag from the saved ID.
 * `drift_tags_output` (filter): `( $html, $service_id, $location )`. Change a service's tag, or return an empty string to skip it, e.g. until a visitor has given consent.
+* `drift_tags_indexnow_urls` (filter): `( $urls, $post )`. Change the addresses sent to IndexNow for a post, or return an empty array to leave it out.
 * `drift_tags_settings_after_fields` (action): add fields to the settings form.
 
 Source code, issues and pull requests: [github.com/drift-creative-systems/drift-tags](https://github.com/drift-creative-systems/drift-tags).
@@ -103,6 +111,14 @@ The `<noscript>` fallbacks are printed after the opening `<body>` tag. That need
 
 No. Google Consent Mode applies to Google tags only. To hold back Meta Pixel or Clarity until consent, use a consent tool that blocks scripts automatically, or the `drift_tags_output` filter.
 
+= IndexNow says the key file couldn't be read =
+
+Open the key file link in Settings → Drift: Tags. You should see only the key. If you get an error, your server may be handling `.txt` files itself; ask your host to pass missing ones to WordPress. The key file needs a permalink structure other than Plain. If it opens for you, your host's bot protection may be blocking search engines.
+
+= Should I use IndexNow with my SEO plugin? =
+
+Use one or the other. Some SEO plugins and Cloudflare can already send IndexNow pings.
+
 = Is anything added to wp-admin or the login page? =
 
 No. Tags are added only to front-end pages that use your theme's `wp_head` and `wp_body_open` hooks.
@@ -112,6 +128,9 @@ No. Tags are added only to front-end pages that use your theme's `wp_head` and `
 Yes. After changing an ID, clear your page cache so visitors get the new version.
 
 == Changelog ==
+
+= 2.1.0 =
+* New: IndexNow. Optionally tell Bing, Yandex and other participating search engines when content is published, updated or removed. Off by default.
 
 = 2.0.0 =
 * Rebuilt around IDs. Enter a Google Analytics 4, Google Tag Manager, Meta Pixel or Microsoft Clarity ID, or a Google, Bing, Pinterest or Facebook verification token, and the plugin builds the official tag.
@@ -133,6 +152,9 @@ Yes. After changing an ID, clear your page cache so visitors get the new version
 * First public release: Head, Body and Footer code with the WordPress code editor.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Adds optional IndexNow support, off by default. No changes to your existing tags.
 
 = 2.0.0 =
 The Head, Body and Footer code fields are gone. Code you saved in 1.x stops printing. Enter your IDs in Settings → Drift: Tags after updating.

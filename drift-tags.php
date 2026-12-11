@@ -3,7 +3,7 @@
  * Plugin Name:       Drift Creative Systems: Tags – Tracking IDs & Verification
  * Plugin URI:        https://github.com/drift-creative-systems/drift-tags
  * Description:       Add Google Analytics 4, Google Tag Manager, Meta Pixel and Microsoft Clarity by ID, plus site verification for Google, Bing, Pinterest and Facebook. No theme edits and no code to paste.
- * Version:           2.0.0
+ * Version:           2.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Drift Creative Systems
@@ -36,12 +36,14 @@ if ( defined( 'DRIFT_TAGS_VERSION' ) ) {
 	return;
 }
 
-define( 'DRIFT_TAGS_VERSION', '2.0.0' );
+define( 'DRIFT_TAGS_VERSION', '2.1.0' );
 define( 'DRIFT_TAGS_FILE', __FILE__ );
 define( 'DRIFT_TAGS_URL', plugin_dir_url( __FILE__ ) );
 define( 'DRIFT_TAGS_OPTION', 'drift_tags_ids' );
 define( 'DRIFT_TAGS_OPTION_GROUP', 'drift_tags_settings' );
 define( 'DRIFT_TAGS_PAGE_SLUG', 'drift-tags' );
+
+require_once __DIR__ . '/includes/indexnow.php';
 
 /**
  * HOW OUTPUT WORKS (read before changing it):
@@ -212,7 +214,7 @@ function drift_tags_services() {
 }
 
 /**
- * Saved settings: service ID => value, plus consent_mode.
+ * Saved settings: service ID => value, plus consent_mode and indexnow.
  *
  * @return array<string, string|int>
  */
@@ -304,6 +306,15 @@ function drift_tags_register_settings() {
 		'consent',
 		array( 'label_for' => 'drift-tags-consent-mode' )
 	);
+
+	add_settings_field(
+		'drift_tags_indexnow',
+		esc_html__( 'IndexNow', 'drift-creative-systems-tags' ),
+		'drift_tags_indexnow_render_field',
+		DRIFT_TAGS_PAGE_SLUG,
+		'indexnow',
+		array( 'label_for' => 'drift-tags-indexnow' )
+	);
 }
 
 /*
@@ -383,6 +394,7 @@ function drift_tags_sanitize_settings( $input ) {
 	}
 
 	$clean['consent_mode'] = empty( $input['consent_mode'] ) ? 0 : 1;
+	$clean['indexnow']     = empty( $input['indexnow'] ) ? 0 : 1;
 
 	return $clean;
 }
@@ -533,8 +545,12 @@ function drift_tags_render_settings_page() {
 		return;
 	}
 
-	$sections            = drift_tags_sections();
-	$sections['consent'] = array(
+	$sections             = drift_tags_sections();
+	$sections['indexnow'] = array(
+		'title'       => __( 'Search engine updates', 'drift-creative-systems-tags' ),
+		'description' => __( 'IndexNow lets Bing, Yandex and other participating search engines know about new and changed pages. Google doesn\'t use it.', 'drift-creative-systems-tags' ),
+	);
+	$sections['consent']  = array(
 		'title'       => __( 'Consent', 'drift-creative-systems-tags' ),
 		'description' => __( 'The services above can set cookies and collect visitor data. Cover them in your privacy policy and, where the law requires it, get consent before they load, for example with a cookie consent plugin.', 'drift-creative-systems-tags' ),
 	);

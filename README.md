@@ -25,7 +25,15 @@ The user-facing documentation is [readme.txt](readme.txt), which WordPress.org d
 - Every value is checked against the service's pattern on save (`drift_tags_parse_value()`) and again on output. Pasted snippets and meta tags go through the service's `extract` regex first, so only the ID is stored.
 - Tags are built from fixed templates with `wp_get_script_tag()` / `wp_get_inline_script_tag()`. IDs pass through `esc_attr()`, `esc_url()` or `wp_json_encode()`.
 - Settings → Drift: Tags. Saving needs `manage_options` (filterable).
-- One autoloaded option, `drift_tags_ids` (service ID => value, plus `consent_mode`). `uninstall.php` removes it, and the legacy 1.x `drift_tags_code` option, on every site in a multisite network.
+- IDs and toggles are in one autoloaded option, `drift_tags_ids` (service ID => value, plus `consent_mode` and `indexnow`). `uninstall.php` removes it, the IndexNow options and the legacy 1.x `drift_tags_code` option, on every site in a multisite network.
+
+### IndexNow (`includes/indexnow.php`)
+
+- Off by default, and the only thing that makes a remote request. It must stay opt-in and disclosed in readme.txt.
+- The key file is virtual: matched on `init` against `/{key}.txt` under the `home` option. It needs pretty permalinks, and a server that passes missing `.txt` files to WordPress.
+- `wp_after_insert_post` and `before_delete_post` queue URLs (old and new). The `drift_tags_indexnow_send` cron event posts them a minute later, with up to three attempts.
+- Options: `drift_tags_indexnow_key` (autoloaded), `drift_tags_indexnow_queue`, `drift_tags_indexnow_status`.
+- Paused when `blog_public` is off or `wp_get_environment_type()` isn't `production`.
 
 ## Hooks
 
@@ -34,6 +42,7 @@ The user-facing documentation is [readme.txt](readme.txt), which WordPress.org d
 | `drift_tags_capability` | filter | Capability to view and save the settings screen. Default `manage_options` |
 | `drift_tags_services` | filter | Add/change/remove services (`section`, `label`, `description`, `placeholder`, `pattern`, `extract`, `case`, `render`, `meta_name`) |
 | `drift_tags_output` | filter | Change or skip (return `''`) a service's tag: `( $html, $service_id, $location )`. `$service_id` is `consent_mode` for the consent block |
+| `drift_tags_indexnow_urls` | filter | Change or exclude (return `[]`) the URLs sent for a post: `( $urls, $post )` |
 | `drift_tags_settings_after_fields` | action | Extra fields inside the settings form |
 
 These are the extension points for a paid add-on, sold outside WordPress.org. Nothing in this plugin is gated. An add-on can register services; it must not reintroduce arbitrary code entry in this plugin's UI.

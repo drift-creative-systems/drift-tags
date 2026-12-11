@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - Unreleased
+
+### Added
+- IndexNow, off by default. Serves a generated key file at `/{key}.txt` and sends changed URLs to api.indexnow.org when public content is published, updated, unpublished, binned or deleted.
+- Pings are queued and sent together by WP-Cron about a minute later. Connection errors, rate limits and server errors are retried twice. The settings screen shows the key file link and the last result.
+- Nothing is sent for drafts, private or password-protected content, on sites that discourage search engines, or outside the `production` environment type.
+- `drift_tags_indexnow_urls` filter for changing or excluding URLs.
+
+### Changed
+- Uninstall also removes the IndexNow key, queue, status and scheduled ping.
+
 ## [2.0.0] - 2026-12-10
 
 WordPress.org rejected 1.0.3 because users could insert arbitrary code, and the directory doesn't accept new plugins that do that. 2.0.0 replaces the code fields with validated IDs.
