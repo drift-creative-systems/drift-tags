@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [2.1.0] - Unreleased
+## [2.1.0] - 2026-12-16
 
 ### Added
 - IndexNow, off by default. Serves a generated key file at `/{key}.txt` and sends changed URLs to api.indexnow.org when public content is published, updated, unpublished, binned or deleted.
